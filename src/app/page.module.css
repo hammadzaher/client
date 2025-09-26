@@ -1,0 +1,77 @@
+/* External CSS for App Layout */
+
+/* Container with sidebar + main area */
+.appContainer {
+  height: 100vh; /* h-screen */
+  display: grid; /* grid */
+  grid-template-columns: 16rem 1fr; /* sidebar 16rem + content */
+  background-color: var(--background); /* bg-background */
+}
+
+/* Main scrollable area */
+.mainArea {
+  overflow: auto; /* overflow-auto */
+  min-height: 0; /* min-h-0 */
+}
+
+/* Content padding */
+.contentPadding {
+  padding: 1.5rem; /* p-6 */
+}
+
+/* Placeholder container */
+.placeholderContainer {
+  text-align: center; /* text-center */
+  padding: 3rem; /* p-12 */
+}
+
+/* Placeholder title */
+.placeholderTitle {
+  font-size: 1.5rem; /* text-2xl */
+  font-weight: 700; /* font-bold */
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+/* Placeholder subtitle */
+.placeholderSubtitle {
+  color: var(--muted-foreground); /* text-muted-foreground */
+  margin-bottom: 1.5rem; /* mb-6 */
+}
+
+/* Back link */
+.backLink {
+  color: var(--primary); /* text-primary */
+  text-decoration: none;
+  transition: text-decoration 0.2s;
+}
+
+.backLink:hover {
+  text-decoration: underline; /* hover:underline */
+}
+
+.placeholderContainer {
+  text-align: center;
+  padding: 3rem; /* p-12 = 48px */
+}
+
+.placeholderTitle {
+  font-size: 1.5rem; /* text-2xl */
+  font-weight: 700;  /* font-bold */
+  margin-bottom: 1rem; /* mb-4 = 16px */
+}
+
+.placeholderSubtitle {
+  color: #6b7280; /* muted foreground approx (gray-500) */
+  margin-bottom: 1.5rem; /* mb-6 = 24px */
+}
+
+.backLink {
+  color: #3b82f6; /* primary approx (blue-500) */
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+

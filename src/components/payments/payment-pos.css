@@ -1,0 +1,951 @@
+/* Clean Light Theme for Payment POS */
+:root {
+  --foreground: #1a1a1a;
+  --muted-foreground: #6b7280;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --border: #e5e7eb;
+  --accent: #f3f4f6;
+  --accent-foreground: #1a1a1a;
+  --background: #f9fafb;
+  --input: #ffffff;
+  --ring: #3b82f6;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #1a1a1a;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --info: #3b82f6;
+}
+
+/* Global body styling */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: var(--foreground);
+}
+
+/* Main Container */
+.payment-pos-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: var(--background);
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+/* Header Section */
+.payment-pos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.payment-pos-title-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.payment-pos-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.payment-pos-subtitle {
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.payment-pos-header-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.payment-pos-header-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.payment-pos-header-button:hover {
+  background: rgba(59, 130, 246, 0.05);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.payment-pos-header-button-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Main Grid Layout */
+.payment-pos-main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .payment-pos-main-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* Services & Products Card */
+.payment-pos-services-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.payment-pos-services-header {
+  padding: 1.5rem;
+}
+
+.payment-pos-services-title {
+  color: var(--foreground);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.payment-pos-services-description {
+  color: var(--muted-foreground);
+  margin: 0.5rem 0 0 0;
+}
+
+.payment-pos-services-content {
+  padding: 1.5rem;
+}
+
+/* Tabs */
+.payment-pos-tabs-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  background: var(--accent);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+}
+
+.payment-pos-tabs-trigger {
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.payment-pos-tabs-trigger.active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.payment-pos-tabs-content {
+  margin-top: 1rem;
+}
+
+/* Services/Products Grid */
+.payment-pos-items-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .payment-pos-items-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Individual Item Card */
+.payment-pos-item-card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.payment-pos-item-card:hover {
+  background: rgba(243, 244, 246, 0.5);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.payment-pos-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.payment-pos-item-details {
+  flex: 1;
+}
+
+.payment-pos-item-name {
+  font-weight: 500;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.payment-pos-item-category {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.payment-pos-item-duration {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.payment-pos-item-price {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0 0;
+  color: var(--foreground);
+}
+
+.payment-pos-add-button {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.payment-pos-add-button:hover {
+  background: rgba(59, 130, 246, 0.9);
+}
+
+.payment-pos-add-button-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Sidebar */
+.payment-pos-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Client Information Card */
+.payment-pos-client-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.payment-pos-client-header {
+  padding: 1.5rem;
+}
+
+.payment-pos-client-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.payment-pos-client-content {
+  padding: 1.5rem;
+}
+
+.payment-pos-client-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.payment-pos-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.payment-pos-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.payment-pos-select-trigger {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--input);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.payment-pos-select-trigger:focus {
+  border-color: var(--ring);
+}
+
+.payment-pos-add-client-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.payment-pos-add-client-button:hover {
+  background: var(--accent);
+}
+
+.payment-pos-add-client-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Transaction Items Card */
+.payment-pos-transaction-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.payment-pos-transaction-header {
+  padding: 1.5rem;
+}
+
+.payment-pos-transaction-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.payment-pos-transaction-content {
+  padding: 1.5rem;
+}
+
+.payment-pos-transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Empty Cart State */
+.payment-pos-empty-cart {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted-foreground);
+}
+
+.payment-pos-empty-cart-icon {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 1rem auto;
+  color: var(--muted-foreground);
+}
+
+.payment-pos-empty-cart-text {
+  margin: 0;
+}
+
+.payment-pos-empty-cart-subtext {
+  font-size: 0.875rem;
+  margin: 0.5rem 0 0 0;
+}
+
+/* Cart Items */
+.payment-pos-cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  margin-bottom: 0.75rem;
+}
+
+.payment-pos-cart-item-details {
+  flex: 1;
+}
+
+.payment-pos-cart-item-name {
+  font-weight: 500;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.payment-pos-cart-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.payment-pos-cart-item-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.payment-pos-cart-item-price {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.payment-pos-cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.payment-pos-quantity-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.payment-pos-quantity-button:hover {
+  background: var(--accent);
+}
+
+.payment-pos-quantity-button-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.payment-pos-quantity-display {
+  width: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--foreground);
+}
+
+.payment-pos-remove-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.payment-pos-remove-button:hover {
+  background: var(--destructive);
+  border-color: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+.payment-pos-remove-button-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+/* Adjustments Card */
+.payment-pos-adjustments-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.payment-pos-adjustments-header {
+  padding: 1.5rem;
+}
+
+.payment-pos-adjustments-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.payment-pos-adjustments-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.payment-pos-adjustment-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.payment-pos-adjustment-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.payment-pos-discount-select {
+  width: 120px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--input);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.payment-pos-discount-input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--input);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.payment-pos-tip-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.payment-pos-tip-input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--input);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.payment-pos-tip-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.payment-pos-tip-button:hover {
+  background: var(--accent);
+}
+
+/* Payment Summary Card */
+.payment-pos-summary-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.payment-pos-summary-header {
+  padding: 1.5rem;
+}
+
+.payment-pos-summary-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.payment-pos-summary-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.payment-pos-summary-line-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.payment-pos-summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--foreground);
+}
+
+.payment-pos-summary-discount {
+  color: var(--success);
+}
+
+.payment-pos-summary-separator {
+  height: 1px;
+  background: var(--border);
+  margin: 0.5rem 0;
+}
+
+.payment-pos-summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--foreground);
+}
+
+.payment-pos-payment-method-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.payment-pos-payment-select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--input);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.payment-pos-checkout-button {
+  width: 100%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.payment-pos-checkout-button:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.9);
+}
+
+.payment-pos-checkout-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.payment-pos-checkout-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .payment-pos-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .payment-pos-header-buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .payment-pos-items-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .payment-pos-adjustment-controls {
+    flex-direction: column;
+  }
+  
+  .payment-pos-tip-controls {
+    flex-direction: column;
+  }
+}
+
+
+
+
+
+/* Form group wrapper */
+.payment-pos-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+/* Label styling */
+.payment-pos-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155; /* slate-700 */
+  margin-bottom: 4px;
+}
+
+/* Select Trigger (button look) */
+.payment-pos-select-trigger {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e2e8f0; /* gray-200 */
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1e293b; /* slate-800 */
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease-in-out;
+}
+
+.payment-pos-select-trigger:hover {
+  border-color: #6366f1; /* indigo */
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Select dropdown (content) */
+.payment-pos-select-content {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 4px 0;
+  margin-top: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.2s ease-in-out;
+  z-index: 50;
+}
+
+/* Dropdown items */
+.payment-pos-select-item {
+  padding: 10px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #1e293b;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.payment-pos-select-item:hover {
+  background-color: #f1f5f9; /* light hover */
+}
+
+.payment-pos-select-item[data-state="checked"] {
+  background-color: #eef2ff; /* indigo tint */
+  color: #4338ca;
+  font-weight: 500;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Select (Dropdown) Common Styles ===== */
+
+/* Trigger (button look for dropdown) */
+.payment-pos-select-trigger,
+.payment-pos-discount-select,
+.payment-pos-payment-select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e2e8f0; /* light gray */
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1e293b; /* slate-800 */
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease-in-out;
+}
+
+.payment-pos-select-trigger:hover,
+.payment-pos-discount-select:hover,
+.payment-pos-payment-select:hover {
+  border-color: #6366f1; /* indigo border */
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Dropdown container */
+.payment-pos-select-content {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 4px 0;
+  margin-top: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.2s ease-in-out;
+  z-index: 50;
+}
+
+/* Dropdown items */
+.payment-pos-select-item {
+  padding: 10px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #1e293b;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.payment-pos-select-item:hover {
+  background-color: #f1f5f9; /* hover gray */
+}
+
+.payment-pos-select-item[data-state="checked"] {
+  background-color: #eef2ff; /* indigo tint */
+  color: #4338ca;
+  font-weight: 500;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* === Dropdown Items Styling === */
+
+.payment-pos-select-content {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 4px 0;
+  margin-top: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  z-index: 50;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Common item styles */
+.payment-pos-select-item {
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+  border-radius: 6px;
+  margin: 2px 6px;
+}
+
+/* Hover state */
+.payment-pos-select-item:hover {
+  background-color: #f1f5f9; /* light slate */
+}
+
+/* Selected (Radix adds data-state="checked") */
+.payment-pos-select-item[data-state="checked"] {
+  background-color: #eef2ff; /* indigo tint */
+  color: #4338ca;
+  font-weight: 600;
+}
+
+/* Focus ring */
+.payment-pos-select-item:focus {
+  outline: none;
+  background-color: #e0e7ff;
+  color: #312e81;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
